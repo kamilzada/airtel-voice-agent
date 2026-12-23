@@ -25,5 +25,12 @@ What was run, what broke and what changed. Case numbers match `evals/eval_set.cs
 | 11:21 | 7 | Chat | Partial | Good summary. No hang-up. Earlier she also said "let me check the area first" and paused. | Bolna judges the hang-up before her reply exists, so the rule now reads the caller's last message. Checks now run back to back. |
 | 11:24 | 5, 6 | Chat | Pass | Asked first, then ended the call. "No" to the ticket was respected. | None |
 | 11:24 | 7, first message | Chat | Partial | Right words, but no hang-up when "talk to a person" is the very first message. | Open. Falls back to the 30 second silence hang-up. Check by voice. |
+| 11:28 | 1, 16 | **Voice, first real call** (63d45) | Fail | She kept asking for the mobile number. Speech to text was right and the read-back was right, but the model sent 9 digits: it lost one of five zeros in a row. The API returned BAD_REQUEST and she asked the caller again, in a loop. | Three changes, below. |
+| 11:35 | 16 | Chat, read-back in two groups of five | Fail | One of two calls still sent the wrong number (9100002040). | Tool now takes the number as two fields of five digits and joins them itself. |
+| 11:39 | 16, 5 | Chat, two fields | Partial | Worked twice, then miscounted the zeros while listening to all ten digits. Medium reasoning did not help, so it went back to Low. | Ask for the first five digits, then the last five. |
+| 11:43 | 1, 16 | Chat, five and five | Pass | Correct number, verified first time. | None |
+| 11:44 | 5, then 1 | Chat, five and five | Partial | Wrong number first, then the right one: verified, but the second number was not read back. | Read back every new number. |
+| 11:47 | 5, then 1 | Chat (a14f2) | Pass, one gap | Same order as the failed voice call, through to a ticket. She asked for the yes without saying what the ticket will say. | Summary must come before the question, in the same turn. |
+| 11:49 | 1 | Chat, five and five | Pass | Correct number first time. Ticket summary and the question in one turn. | None. Next: repeat by voice. |
 
 Trade-off to measure: Low reasoning is more accurate but slower. The voice tests will show by how much.

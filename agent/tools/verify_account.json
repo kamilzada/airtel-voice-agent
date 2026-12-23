@@ -8,17 +8,25 @@
   "parameters": {
     "type": "object",
     "properties": {
-      "mobile": {
+      "mobile_first5": {
         "type": "string",
-        "description": "Caller's mobile number, exactly 10 digits, digits only. No plus 91, spaces or leading 0. Example: 9876543210"
+        "description": "The first group of five digits of the mobile number, exactly as you read it back. Exactly 5 digits. Keep every zero. No plus 91.",
+        "pattern": "^[0-9]{5}$"
+      },
+      "mobile_last5": {
+        "type": "string",
+        "description": "The second group of five digits of the mobile number, exactly as you read it back. Exactly 5 digits. Keep every zero.",
+        "pattern": "^[0-9]{5}$"
       },
       "account_last4": {
         "type": "string",
-        "description": "Last 4 digits of the account number, exactly as the caller said them, exactly 4 digits, digits only. Keep leading zeros. Never guess, never use a placeholder."
+        "description": "Last 4 digits of the account number, exactly as the caller said them, exactly 4 digits, digits only. Keep leading zeros. Never guess, never use a placeholder.",
+        "pattern": "^[0-9]{4}$"
       }
     },
     "required": [
-      "mobile",
+      "mobile_first5",
+      "mobile_last5",
       "account_last4"
     ]
   },
@@ -26,7 +34,7 @@
   "value": {
     "method": "GET",
     "param": {
-      "mobile": "%(mobile)s",
+      "mobile": "%(mobile_first5)s%(mobile_last5)s",
       "account_last4": "%(account_last4)s"
     },
     "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",

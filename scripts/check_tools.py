@@ -10,6 +10,8 @@ KEY = os.environ.get("MESA_CLASS_KEY") or sys.exit("Set MESA_CLASS_KEY first.")
 def call(tool, args, key=KEY):
     spec = json.loads((ROOT / f"agent/tools/{tool}.json").read_text())
     v = spec["value"]
+    if tool == "verify_account":  # the agent sends the number as two groups of five; the tool joins them
+        args = {"mobile_first5": args["mobile"][:5], "mobile_last5": args["mobile"][5:], "account_last4": args["account_last4"]}
     missing = set(spec["parameters"]["required"]) - set(args)
     assert not missing, f"missing params {missing}"
     params = {k: tpl % args for k, tpl in v["param"].items()}

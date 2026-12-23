@@ -13,6 +13,7 @@ Student case study with mock data and a mock API. Not affiliated with or endorse
 | System prompt | [agent/system_prompt.md](agent/system_prompt.md) |
 | Tool JSON | [agent/tools/](agent/tools) |
 | Test cases and results | [evals/eval_set.csv](evals/eval_set.csv) |
+| Test log, every call and fix | [docs/test_log.md](docs/test_log.md) |
 | API contract test | [docs/api_contract_test.md](docs/api_contract_test.md) |
 
 ## Components map

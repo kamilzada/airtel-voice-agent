@@ -69,4 +69,4 @@ No keys are stored in this repo.
 
 - English and Hindi only.
 - The rules live in the prompt. In production, the ticket API should also reject a request with no recorded yes.
-- **The human transfer is simulated.** Tara gives the two-line summary, says she is transferring the caller and that this is a demo, and the call ends. No person is reached. `transfer_to_human.json` is not switched on. The call page ends the call after that line, because Bolna's hang-up check missed it in a real call. On a phone line it still depends on that check or the 30 second silence limit.
+- **The human transfer is simulated.** Tara gives the two-line summary, says she is transferring the caller and that this is a demo, and the call ends. No person is reached. `transfer_to_human.json` is not switched on. Tara ends the call with Bolna's built-in `end_call` tool. In one early voice call she did not use it, so the prompt now requires it, and the call page also ends the call after that line as a backup. A phone line has no page backup, only the 30 second silence limit.

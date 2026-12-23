@@ -4,8 +4,8 @@
 
 | | Median | Worst |
 |---|---|---|
-| Reply delay (words recognised to first audio, 18 replies, calls 3ec1b and a5b7a) | 0.67 s | 1.70 s |
-| Mesa API alone, from my laptop, 18 calls | 206 ms | 685 ms |
+| Reply delay (words recognised to first audio, 24 replies, calls 3ec1b, a5b7a and 3f9a9) | 0.68 s | 1.70 s |
+| Mesa API alone, from my laptop, 36 calls in two runs | about 200 ms | 1,561 ms |
 
 ## Cost per call
 

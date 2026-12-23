@@ -5,8 +5,8 @@
   "STT": "Deepgram Nova-3 (English), Bolna Syl (Hindi)",
   "LLM": "GPT-5.4 mini",
   "TTS": "ElevenLabs Flash v2.5, voice Tripti",
-  "CHAT_RESULT": "17 of 20",
-  "VOICE_RESULT": "pending",
-  "PROOF_NOTE": "20 of 24 cases run by chat so far. 6 of the 17 passes needed a fix first. Worst find: it looked up an account before the caller gave the last 4 digits. Fixed and retested. Voice results come next.",
-  "LATENCY": "pending"
+  "CHAT_RESULT": "18 of 20",
+  "VOICE_RESULT": "4 of 6",
+  "PROOF_NOTE": "20 of 24 cases run by chat, 6 by voice so far. 7 of the 18 chat passes needed a fix first. Worst find, in our first voice call: she dropped one zero of the mobile number and kept asking for it. Now she asks for five digits at a time, and the next three calls found the right account on the first lookup. Reply delay is from recognised words to first audio, 24 replies.",
+  "LATENCY": "0.7 / 1.7 s"
 }

@@ -183,6 +183,7 @@
 
   if (window.BolnaWebCall) {
     call = new BolnaWebCall({ publicKey: KEY, agentId: AGENT, transcript: "final" });
+    call.on("media-permission", () => { if (body.dataset.state === "connecting") status("Connecting you to Tara."); });
     call.on("call-start", () => { show("active"); status("Connected. Wait for Tara to finish, then speak."); });
     call.on("call-end", () => { show("idle"); if (!failed) status("Call ended. You can call again."); });
     call.on("error", e => { failed = true; show("idle"); status(HELP[e && e.code] || "The call dropped. Check your connection, then call again."); });
@@ -193,7 +194,7 @@
   $("call").onclick = async () => {
     if (!call) return location.reload();
     if (body.dataset.state === "active") return call.stop();
-    failed = false; show("connecting"); status("Connecting you to Tara.");
+    failed = false; show("connecting"); status("Click Allow if your browser asks for the microphone.");
     try { await call.start(); } catch (e) { if (!failed) { failed = true; status(HELP[e && e.code] || "The call could not start. Reload the page, then call again."); } show("idle"); }
   };
   $("mute").onclick = () => { const m = !call.isMuted(); call.setMuted(m); $("mute").textContent = m ? "Unmute" : "Mute"; $("mute").setAttribute("aria-pressed", m); };

@@ -1,0 +1,29 @@
+{
+  "name": "check_outage",
+  "description": "Call this after verify_account returns verified true and data_left_gb is more than 0, when the caller has no internet or a slow connection. Use the pincode from the verify_account result. Do not call it when data_left_gb is 0. If outage is true, tell the caller the cause and fix time and do not call run_line_test.",
+  "pre_call_message": "Let me check for any network issue in your area.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pincode": {
+        "type": "string",
+        "description": "6-digit pincode exactly as returned by verify_account. Never ask the caller for it."
+      }
+    },
+    "required": [
+      "pincode"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pincode": "%(pincode)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/outages",
+    "api_token": "Bearer <MESA_CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

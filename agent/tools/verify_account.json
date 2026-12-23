@@ -1,0 +1,35 @@
+{
+  "name": "verify_account",
+  "description": "Call this first, once the caller has confirmed their 10-digit mobile number and given the last 4 digits of their account number. It verifies the caller and returns their name, plan, pincode and data left. Do not call any other API tool until this returns verified true. If verified is false, ask for the last 4 digits again. If the error is ACCOUNT_NOT_FOUND, ask for the mobile number again. After two failed results, stop and offer a human.",
+  "pre_call_message": "Thank you. One moment while I check your account.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "Caller's mobile number, exactly 10 digits, digits only. No plus 91, spaces or leading 0. Example: 9100000202"
+      },
+      "account_last4": {
+        "type": "string",
+        "description": "Last 4 digits of the account number, exactly 4 digits, digits only. Keep leading zeros."
+      }
+    },
+    "required": [
+      "mobile",
+      "account_last4"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "mobile": "%(mobile)s",
+      "account_last4": "%(account_last4)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/accounts",
+    "api_token": "Bearer <MESA_CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1"
+    }
+  }
+}

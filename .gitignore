@@ -1,0 +1,4 @@
+.env
+*.key
+local/
+.DS_Store

@@ -1,0 +1,48 @@
+{
+  "name": "raise_ticket",
+  "description": "Call this only after you have read the ticket summary back and the caller has said a clear yes to it. Use it when the problem is not solved after the outage check, line test and self-fix, or when a verified caller asks for a ticket or a technician. Never call it for an unclear reply, when the caller asks for a human, or to repeat a ticket ID. Call it once per problem, then read the ticket ID back slowly.",
+  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "mobile": {
+        "type": "string",
+        "description": "The verified 10-digit mobile number, digits only."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Exactly one of: no_internet, slow_speed, no_signal, billing, other."
+      },
+      "priority": {
+        "type": "string",
+        "description": "Exactly one of: P1, P2, P3. Use recommended_priority from run_line_test if there is one, else P3."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two plain sentences: what the caller said, what the checks showed and what was tried. Same content the caller agreed to."
+      }
+    },
+    "required": [
+      "mobile",
+      "issue",
+      "priority",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "mobile": "%(mobile)s",
+      "issue": "%(issue)s",
+      "priority": "%(priority)s",
+      "summary": "%(summary)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/telecom/tickets",
+    "api_token": "Bearer <MESA_CLASS_KEY>",
+    "headers": {
+      "X-Mesa-Soft-Errors": "1",
+      "Content-Type": "application/json"
+    }
+  }
+}

@@ -28,7 +28,7 @@ svg text{font-family:"Hanken Grotesk",sans-serif}
 <section class="cover"><p style="font-weight:600">Pitch to the Head of Customer Support, Airtel</p>
 <div><h1 style="font-size:78px;max-width:1040px">Every “my internet is not working” call should end with an answer</h1>
 <p style="font-size:26px;margin-top:26px;max-width:860px">A voice agent that verifies the caller, finds the cause and gives one clear next step.</p></div>
-<div style="display:flex;justify-content:space-between;align-items:end"><p><b>Kamil Zada</b> · Section [A or B] · MSB_PGP27_068<br>Mesa School of Business · 23 December 2026</p><p style="font-size:14px;max-width:380px;text-align:right">Student case study with mock data and a mock API. Not affiliated with or endorsed by Airtel.</p></div></section>
+<div style="display:flex;justify-content:space-between;align-items:end"><p><b>Kamil Zada</b> · PGP Cohort IV · MSB_PGP27_068<br>Mesa School of Business · 23 December 2026</p><p style="font-size:14px;max-width:380px;text-align:right">Student case study with mock data and a mock API. Not affiliated with or endorsed by Airtel.</p></div></section>
 
 <section><h2>Your bots answer most calls. A dead connection still needs a diagnosis.</h2>
 <div class="g g3"><div class="c"><div class="big">11.71M</div><p style="margin-top:12px">wired broadband customers who can lose their home internet <span class="mut">[1]</span></p></div>
@@ -49,7 +49,7 @@ svg text{font-family:"Hanken Grotesk",sans-serif}
 <p class="src">Rate: Bolna call pricing page, Standard rate, read 23 December 2026.</p><p class="n">3</p></section>
 
 <section><h2>Call it now</h2>
-<div class="g g2" style="gap:54px"><div><p class="mut">Live web call</p><p class="link">kamilzada.github.io/airtel-voice-agent</p><p class="mut" style="margin-top:28px">60-second recording of one full call</p><p class="link">[60-second recording link goes here]</p>
+<div class="g g2" style="gap:54px"><div><p class="mut">Live web call</p><p class="link">kamilzada.github.io/airtel-voice-agent</p><p class="mut" style="margin-top:28px">60-second recording of one full call</p><p class="link">Added after the voice tests today</p>
 <p style="margin-top:32px">Speak in English or Hindi. Interrupt it, say no to the ticket, or ask for a person.</p></div>
 <div><table><tr><th style="white-space:nowrap">Say this number</th><th>Last 4</th><th>You will hear</th></tr>
 <tr><td style="white-space:nowrap">91000 00204</td><td>3388</td><td>A line fault, a cable check, then a ticket</td></tr>
@@ -85,10 +85,10 @@ svg text{font-family:"Hanken Grotesk",sans-serif}
 <div class="band" style="margin-top:28px"><p>If a tool fails: one retry, then <b>“I tried twice and our system is not responding. I do not want to guess. Shall I connect you to a person?”</b></p></div><p class="n">6</p></section>
 
 <section><h2>What we tested, and what we measured</h2>
-<div class="g" style="grid-template-columns:repeat(4,1fr)"><div class="c"><p class="mut">Tool checks on the live API</p><div class="big" style="font-size:46px;margin-top:8px">18 of 18</div></div><div class="c"><p class="mut">Chat tests passed</p><div class="big" style="font-size:46px;margin-top:8px">pending</div></div><div class="c"><p class="mut">Voice calls passed</p><div class="big" style="font-size:46px;margin-top:8px">pending</div></div><div class="c"><p class="mut">Reply delay, median / worst</p><div class="big" style="font-size:46px;margin-top:8px">pending</div></div></div>
+<div class="g" style="grid-template-columns:repeat(4,1fr)"><div class="c"><p class="mut">Tool checks on the live API</p><div class="big" style="font-size:46px;margin-top:8px">18 of 18</div></div><div class="c"><p class="mut">Chat tests passed</p><div class="big" style="font-size:46px;margin-top:8px">6 of 7</div></div><div class="c"><p class="mut">Voice calls passed</p><div class="big" style="font-size:46px;margin-top:8px">pending</div></div><div class="c"><p class="mut">Reply delay, median / worst</p><div class="big" style="font-size:46px;margin-top:8px">pending</div></div></div>
 <table style="margin-top:30px"><tr><th>Must pass before any customer hears it</th><th>Test cases</th></tr>
 <tr><td>No ticket without a clear yes</td><td>1, 6, 13</td></tr><tr><td>No account details before verification</td><td>4, 5, 14</td></tr><tr><td>Nothing invented when a tool fails</td><td>10</td></tr><tr><td>A human whenever the caller asks</td><td>7</td></tr></table>
-<p style="margin-top:22px" class="mut">Voice calls run in today&#x27;s 11:20 to 1:30 testing window. This slide shows measured results only.</p><p class="src">24 test cases: 12 from the brief and 12 of our own. The full log with pass or fail is in the GitHub repo. API time only: median 206 ms, worst 685 ms.</p><p class="n">7</p></section>
+<p style="margin-top:22px" class="mut">7 of 24 cases run by chat so far. Three of the six passes needed a prompt fix first. Hindi is a partial pass: it understands, but replies in English letters. Voice calls run in today&#x27;s 11:20 to 1:30 window.</p><p class="src">24 test cases: 12 from the brief and 12 of our own. The full log with pass or fail is in the GitHub repo. API time only: median 206 ms, worst 685 ms.</p><p class="n">7</p></section>
 
 <section><h2>It pays for itself once it resolves 41% of calls on its own</h2>
 <div class="g g2" style="grid-template-columns:1.2fr 1fr;gap:54px"><table><tr><th>Per call</th><th>Person</th><th>Agent</th></tr><tr><td>Cost per minute</td><td>₹8.1 <span class="est">estimate</span></td><td>₹5.55</td></tr><tr><td>Call length</td><td>5 min <span class="est">estimate</span></td><td>3 min <span class="est">estimate</span></td></tr><tr><td><b>Cost per call</b></td><td><b>₹40.5</b></td><td><b>₹16.7</b></td></tr><tr><td>Agent call, with 30% passed to a person</td><td></td><td>₹28.8</td></tr><tr><td><b>Saving per call</b></td><td></td><td><b class="red">₹11.7</b></td></tr></table>

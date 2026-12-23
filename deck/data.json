@@ -1,12 +1,12 @@
 {
-  "SECTION": "Section [A or B]",
+  "SECTION": "PGP Cohort IV",
   "CALL_LINK": "kamilzada.github.io/airtel-voice-agent",
-  "RECORDING": "[60-second recording link goes here]",
+  "RECORDING": "Added after the voice tests today",
   "STT": "Deepgram Nova-3 (English), Bolna Syl (Hindi)",
   "LLM": "GPT-5.4 mini",
   "TTS": "ElevenLabs Flash v2.5, voice Tripti",
-  "CHAT_RESULT": "pending",
+  "CHAT_RESULT": "6 of 7",
   "VOICE_RESULT": "pending",
-  "PROOF_NOTE": "Voice calls run in today's 11:20 to 1:30 testing window. This slide shows measured results only.",
+  "PROOF_NOTE": "7 of 24 cases run by chat so far. Three of the six passes needed a prompt fix first. Hindi is a partial pass: it understands, but replies in English letters. Voice calls run in today's 11:20 to 1:30 window.",
   "LATENCY": "pending"
 }

@@ -23,7 +23,7 @@ What was run, what broke and what changed. Case numbers match `evals/eval_set.cs
 | 11:17 | 3, 4, 8, 11 | Chat | Pass | Call History shows one lookup per set of digits. | None |
 | 11:20 | 5 | Chat | Fail | Went to the transfer line without asking. Hang-up came one message late. | Must ask "Shall I connect you to a person?" first. |
 | 11:21 | 7 | Chat | Partial | Good summary. No hang-up. Earlier she also said "let me check the area first" and paused. | Bolna judges the hang-up before her reply exists, so the rule now reads the caller's last message. Checks now run back to back. |
-| 11:26 | 5, 6 | Chat | Pass | Asked first, then ended the call. "No" to the ticket was respected. | None |
-| 11:26 | 7, first message | Chat | Partial | Right words, but no hang-up when "talk to a person" is the very first message. | Open. Falls back to the 30 second silence hang-up. Check by voice. |
+| 11:24 | 5, 6 | Chat | Pass | Asked first, then ended the call. "No" to the ticket was respected. | None |
+| 11:24 | 7, first message | Chat | Partial | Right words, but no hang-up when "talk to a person" is the very first message. | Open. Falls back to the 30 second silence hang-up. Check by voice. |
 
 Trade-off to measure: Low reasoning is more accurate but slower. The voice tests will show by how much.

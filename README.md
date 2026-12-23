@@ -67,6 +67,6 @@ No keys are stored in this repo.
 
 ## Known limits
 
-- English and Hindi only.
+- English and Hindi only. The first Hindi voice call reached the right ticket but asked for the number many times. The fix works in chat; the voice retest is pending.
 - The rules live in the prompt. In production, the ticket API should also reject a request with no recorded yes.
 - **The human transfer is simulated.** Tara gives the two-line summary, says she is transferring the caller and that this is a demo, and the call ends. No person is reached. `transfer_to_human.json` is not switched on. Tara ends the call with Bolna's built-in `end_call` tool. In one early voice call she did not use it, so the prompt now requires it, and the call page also ends the call after that line as a backup. A phone line has no page backup, only the 30 second silence limit.

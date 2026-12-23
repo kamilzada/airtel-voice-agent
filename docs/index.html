@@ -3,63 +3,200 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Call Tara: internet support voice agent demo</title>
-<meta name="description" content="Student demo of an inbound internet support voice agent built on Bolna.">
+<title>Call Tara: voice agent demo for Airtel internet support</title>
+<meta name="description" content="Student demo of a voice agent for Airtel internet support, built on Bolna. Not an Airtel website.">
+<meta name="theme-color" content="#e40000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23e40000'/%3E%3Cpath d='M9 13v6M16 8v16M23 13v6' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root { --red:#c9161d; --ink:#1c1a19; --mute:#5f5a57; --line:#e4dfdb; --bg:#fbf9f7; }
+  :root { color-scheme:light; --red:#e40000; --deep:#a30008; --blush:#fff0ee; --ink:#2a1a1b; --mute:#6e5a5b; --green:#13834a; --lamp:#2fd07c; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif; }
-  main { max-width:760px; margin:0 auto; padding:48px 20px 72px; }
-  h1 { font-size:clamp(30px,6vw,44px); line-height:1.1; margin:0 0 12px; letter-spacing:-.02em; text-wrap:balance; }
-  h2 { font-size:20px; margin:40px 0 10px; }
-  p { margin:0 0 14px; max-width:62ch; }
-  .call { margin:28px 0 12px; min-height:88px; }
-  .note { color:var(--mute); font-size:15px; }
-  #status { color:var(--red); font-weight:500; min-height:1.55em; }
-  .scroll { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:16px; }
-  th,td { text-align:left; padding:10px 14px 10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-weight:500; color:var(--mute); font-size:14px; }
-  .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
-  a { color:var(--red); }
+  body { margin:0; background:#fff; color:var(--ink); font:400 17px/1.5 Rubik,system-ui,sans-serif; }
+  h1,h2,p,ol { margin:0; }
+  button { font:inherit; color:inherit; cursor:pointer; border:0; background:none; }
+  button:focus-visible, a:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  .wrap { width:min(1120px,100% - 40px); margin-inline:auto; }
+
+  .hero { background:var(--red); color:#fff; overflow:hidden; }
+  .top { display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between; align-items:center; padding-block:22px; }
+  .mark { display:flex; align-items:center; gap:10px; font-weight:600; font-size:24px; letter-spacing:-.02em; }
+  .mark svg { width:30px; height:30px; }
+  .notice { font-size:15px; }
+  .stage { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:32px 56px; align-items:end; }
+  .pitch { align-self:center; padding-block:40px 72px; }
+  h1 { font-weight:600; font-size:clamp(40px,5.6vw,68px); line-height:1.02; letter-spacing:-.035em; text-wrap:balance; }
+  .lead { margin-top:20px; font-size:19px; max-width:34ch; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
+  .call { display:inline-flex; align-items:center; gap:12px; min-height:64px; padding:0 32px 0 26px; border-radius:32px; background:#fff; color:var(--deep); font-weight:600; font-size:20px; transition:background .2s,color .2s; }
+  .call:hover { background:var(--blush); }
+  .call svg { width:24px; height:24px; flex:none; transition:transform .3s; }
+  .call[disabled] { cursor:progress; }
+  [data-state=active] .call { background:var(--ink); color:#fff; }
+  [data-state=active] .call svg { transform:rotate(135deg); }
+  .mute { min-height:64px; padding:0 24px; border-radius:32px; box-shadow:inset 0 0 0 2px #fff; font-weight:500; }
+  .hero button:focus-visible { outline-color:#fff; }
+  #status { margin-top:18px; min-height:3em; max-width:42ch; font-size:16px; }
+
+  .router { display:block; width:100%; max-width:500px; justify-self:end; }
+  .router text { font:500 14px Rubik,system-ui,sans-serif; fill:var(--ink); text-anchor:middle; }
+  .lamp { fill:#dccfce; transition:fill .4s; }
+  .lamp.power { fill:var(--lamp); }
+  .lamp.signal { fill:var(--red); animation:blink 1.4s steps(2,jump-none) infinite; }
+  [data-state=connecting] .lamp.net { fill:#f5a300; animation:blink .7s steps(2,jump-none) infinite; }
+  [data-state=active] .lamp { fill:var(--lamp); animation:none; }
+  .bar { fill:var(--deep); transform-box:fill-box; transform-origin:center; transform:scaleY(var(--h,.12)); transition:transform .12s linear; }
+  .pulse { stroke-dasharray:14 200; stroke-dashoffset:0; opacity:0; }
+  [data-state=active] .pulse { opacity:1; animation:run 1.6s linear infinite; }
+  @keyframes blink { from { opacity:1 } to { opacity:.25 } }
+  @keyframes run { to { stroke-dashoffset:-214 } }
+
+  .try { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:48px 56px; padding-block:72px; }
+  h2 { font-weight:600; font-size:30px; line-height:1.15; letter-spacing:-.02em; }
+  .try p { max-width:56ch; margin-top:10px; }
+  .who { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .who button { min-height:48px; padding:0 22px; border-radius:24px; background:var(--blush); font-weight:500; }
+  .who button[aria-pressed=true] { background:var(--red); color:#fff; }
+  .say { list-style:none; padding:0; margin-top:28px; }
+  .say li { display:grid; grid-template-columns:13ch 1fr; gap:4px 20px; align-items:center; padding:12px 0; }
+  .say span { color:var(--mute); font-size:16px; }
+  .say b { font-weight:500; font-size:19px; }
+  .digits { display:flex; gap:6px; }
+  .digits i { font-style:normal; font-weight:600; font-size:24px; line-height:1; font-variant-numeric:tabular-nums; width:40px; height:48px; display:grid; place-items:center; border-radius:10px; background:var(--blush); }
+  .hear { color:var(--green); font-weight:500; }
+  .talk { display:flex; flex-direction:column; }
+  #lines { margin-top:24px; height:380px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; padding:20px; border-radius:24px 24px 24px 6px; background:var(--blush); }
+  #lines p { margin:0; max-width:34ch; padding:10px 16px; border-radius:18px; }
+  #lines .tara { background:#fff; border-bottom-left-radius:4px; align-self:flex-start; }
+  #lines .you { background:var(--deep); color:#fff; border-bottom-right-radius:4px; align-self:flex-end; }
+  #lines .empty { margin:auto; text-align:center; color:var(--mute); }
+
+  footer { background:var(--ink); color:#fff; font-size:16px; }
+  footer .wrap { padding-block:32px; display:flex; flex-wrap:wrap; gap:12px 48px; justify-content:space-between; }
+  footer p { max-width:66ch; }
+  footer a { color:#fff; text-underline-offset:3px; }
+  footer a:focus-visible { outline-color:#fff; }
+
+  @media (max-width:820px) {
+    .stage,.try { grid-template-columns:minmax(0,1fr); }
+    .pitch { padding-block:24px 0; }
+    .router { justify-self:center; max-width:360px; }
+    .try { padding-block:48px; }
+    .call { flex:1 1 220px; justify-content:center; }
+    #lines { height:320px; }
+  }
+  @media (max-width:480px) { .say li { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { .lamp,.pulse { animation:none !important; } .call svg,.bar { transition:none; } }
 </style>
 </head>
-<body>
-<main>
-  <h1>Call Tara about internet that is not working</h1>
-  <p>Tara is an AI voice agent. She checks who you are, finds the cause, and only raises a ticket after you say yes. She speaks English and Hindi.</p>
-
-  <div class="call">
-    <!-- This is Bolna's public widget key (pk_), made for page HTML. It can only start calls to this agent from this site, within set limits. It is not the Bolna API key. -->
-    <bolna-widget agent-id="96a4f28e-218f-4b9b-a656-dd7529692deb" public-key="pk_63a1fc0af9399ea2609c2aa7e47bffbc" variant="card" heading="Call Tara" subheading="Allow the microphone, then speak" color="#c9161d"></bolna-widget>
+<body data-state="idle">
+<header class="hero">
+  <div class="wrap top">
+    <div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#fff"/><path d="M9 13v6M16 8v16M23 13v6" stroke="#e40000" stroke-width="3.5" stroke-linecap="round"/></svg>Tara</div>
+    <p class="notice">Student demo. Not an Airtel website.</p>
   </div>
-  <p id="status" role="status"></p>
-  <p class="note">Use Chrome with headphones if you can. Press the button again to end the call.</p>
-
-  <h2>Test callers</h2>
-  <div class="scroll">
-  <table>
-    <thead><tr><th>Caller</th><th>Mobile</th><th>Last 4 of account</th><th>What you should hear</th></tr></thead>
-    <tbody>
-      <tr><td>Kiran</td><td class="num">91000 00204</td><td class="num">3388</td><td>A line fault, one fix to try, then a ticket if you agree</td></tr>
-      <tr><td>Rohit</td><td class="num">91000 00201</td><td class="num">4821</td><td>An area outage with its cause and fix time, and no ticket</td></tr>
-      <tr><td>Sneha</td><td class="num">91000 00202</td><td class="num">1137</td><td>Data is used up, and no line test</td></tr>
-    </tbody>
-  </table>
+  <div class="wrap stage">
+    <div class="pitch">
+      <h1>Internet not working? Talk to Tara.</h1>
+      <p class="lead">An AI voice agent built for Airtel internet support. She finds the cause and asks before she raises a ticket. English and Hindi.</p>
+      <div class="actions">
+        <button class="call" id="call" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02z"/></svg><span id="label">Call Tara</span></button>
+        <button class="mute" id="mute" type="button" aria-pressed="false" hidden>Mute</button>
+      </div>
+      <p id="status" role="status">Allow the microphone when your browser asks.</p>
+    </div>
+    <svg class="router" viewBox="0 0 480 420" role="img" aria-label="A home internet box. Its signal light is red until Tara answers.">
+      <path d="M96 190V52M384 190V52" stroke="#fff" stroke-width="16" stroke-linecap="round"/>
+      <path d="M240 300V420" stroke="#13834a" stroke-width="16"/>
+      <path class="pulse" d="M240 300V420" stroke="#b9ffd9" stroke-width="6" stroke-linecap="round"/>
+      <rect x="20" y="150" width="440" height="176" rx="34" fill="#fff"/>
+      <rect x="214" y="322" width="52" height="24" rx="5" fill="#2a1a1b"/>
+      <g id="bars"><rect class="bar" x="150" y="180" width="12" height="56" rx="6"/><rect class="bar" x="178" y="180" width="12" height="56" rx="6"/><rect class="bar" x="206" y="180" width="12" height="56" rx="6"/><rect class="bar" x="234" y="180" width="12" height="56" rx="6"/><rect class="bar" x="262" y="180" width="12" height="56" rx="6"/><rect class="bar" x="290" y="180" width="12" height="56" rx="6"/><rect class="bar" x="318" y="180" width="12" height="56" rx="6"/></g>
+      <circle class="lamp power" cx="120" cy="268" r="9"/><circle class="lamp signal" cx="240" cy="268" r="9"/><circle class="lamp net" cx="360" cy="268" r="9"/>
+      <text x="120" y="302">Power</text><text x="240" y="302">Signal</text><text x="360" y="302">Tara</text>
+    </svg>
   </div>
-  <p class="note" style="margin-top:14px">Also try a wrong last 4, saying no to the ticket, or asking for a person.</p>
+</header>
 
-  <h2>About this demo</h2>
-  <p class="note">A student project for Mesa School of Business. It is not an Airtel service and has no link to Airtel. All accounts and tickets are test data, so please do not share real account details. Code and tests are in the <a href="https://github.com/kamilzada/airtel-voice-agent">GitHub repo</a>.</p>
+<main class="wrap try">
+  <section>
+    <h2>Pick a test caller and say this</h2>
+    <p>Only these three callers exist in the test system. For any other number, Tara should say she could not find it.</p>
+    <div class="who" id="who"></div>
+    <ol class="say" id="say" aria-live="polite"></ol>
+  </section>
+  <section class="talk">
+    <h2>Your conversation</h2>
+    <p>Each line shows up here as you and Tara speak.</p>
+    <div id="lines" tabindex="0" role="log" aria-label="Your conversation"></div>
+  </section>
 </main>
-<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+
+<footer>
+  <div class="wrap">
+    <p>A student project for Mesa School of Business. It is not run by Airtel or linked to Airtel. All accounts and tickets are test data, so please do not share your real account details.</p>
+    <p><a href="https://github.com/kamilzada/airtel-voice-agent">See the code and tests</a></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-web-call.min.js"></script>
 <script>
-  const w = document.querySelector("bolna-widget"), s = document.getElementById("status");
-  w.addEventListener("call-start", () => s.textContent = "Connected. Tara is speaking.");
-  w.addEventListener("call-end", () => s.textContent = "Call ended.");
-  w.addEventListener("error", e => s.textContent = "The call could not start (" + ((e.detail && e.detail.code) || "unknown") + "). Check that the microphone is allowed, then try again.");
+  // This is Bolna's public key (pk_), made for page HTML. It can only start web calls from this site, within set limits. It is not the Bolna API key.
+  const AGENT = "96a4f28e-218f-4b9b-a656-dd7529692deb", KEY = "pk_63a1fc0af9399ea2609c2aa7e47bffbc";
+  const CALLERS = {
+    Kiran: { a:"91000", b:"00204", c:"3388", say:"My internet is not working.", hear:"A line fault, one thing to check, then a ticket if you say yes." },
+    Rohit: { a:"91000", b:"00201", c:"4821", say:"My internet is down.", hear:"An outage in the area, its cause and the fix time. No ticket needed." },
+    Sneha: { a:"91000", b:"00202", c:"1137", say:"My internet stopped.", hear:"All the data is used up, and the date the plan is valid till." }
+  };
+  const $ = id => document.getElementById(id), body = document.body;
+  const digits = s => '<b class="digits" aria-label="' + s.split("").join(" ") + '">' + s.split("").map(d => "<i>" + d + "</i>").join("") + "</b>";
+  function pick(name) {
+    const c = CALLERS[name];
+    for (const b of $("who").children) b.setAttribute("aria-pressed", b.textContent === name);
+    $("say").innerHTML = [["First five digits", digits(c.a)], ["Last five digits", digits(c.b)], ["Account, last 4", digits(c.c)], ["Your problem", "<b>“" + c.say + "”</b>"], ["You should hear", '<b class="hear">' + c.hear + "</b>"]].map(r => "<li><span>" + r[0] + "</span>" + r[1] + "</li>").join("");
+  }
+  for (const n in CALLERS) { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.onclick = () => pick(n); $("who").append(b); }
+  pick("Kiran");
+
+  const LABEL = { idle:"Call Tara", connecting:"Connecting", active:"End call" };
+  const HELP = {
+    microphone_denied:"The microphone is blocked. Allow it from the icon in the address bar, then call again.",
+    at_capacity:"The call limit for this demo is reached. Wait a minute, then call again.",
+    mint_failed:"The call could not start. Reload the page, then call again."
+  };
+  const status = t => $("status").textContent = t;
+  let failed = false, call = null;
+  function show(s) {
+    body.dataset.state = s; $("label").textContent = LABEL[s]; $("call").disabled = s === "connecting"; $("mute").hidden = s !== "active";
+    if (s !== "active") { level(0); $("mute").textContent = "Mute"; $("mute").setAttribute("aria-pressed", "false"); }
+  }
+  const SHAPE = [.45, .7, .9, 1, .85, .65, .4];
+  const level = v => [...$("bars").children].forEach((b, i) => b.style.setProperty("--h", Math.min(1, .12 + v * 2.2 * SHAPE[i]).toFixed(2)));
+  function lines() {
+    const box = $("lines"), all = call ? call.getTranscript() : [];
+    if (!all.length) { box.innerHTML = '<p class="empty">Call Tara to start.</p>'; return; }
+    box.replaceChildren(...all.map(l => { const p = document.createElement("p"); p.className = /user|caller/i.test(l.role) ? "you" : "tara"; p.textContent = l.text; return p; }));
+    box.scrollTop = box.scrollHeight;
+  }
+  lines();
+
+  if (window.BolnaWebCall) {
+    call = new BolnaWebCall({ publicKey: KEY, agentId: AGENT, transcript: "final" });
+    call.on("call-start", () => { show("active"); status("Connected. Wait for Tara to finish, then speak."); });
+    call.on("call-end", () => { show("idle"); if (!failed) status("Call ended. You can call again."); });
+    call.on("error", e => { failed = true; show("idle"); status(HELP[e && e.code] || "The call dropped. Check your connection, then call again."); });
+    call.on("volume-level", level);
+    call.on("transcript", lines);
+  } else status("The calling tool did not load. Check your connection, then reload the page.");
+
+  $("call").onclick = async () => {
+    if (!call) return location.reload();
+    if (body.dataset.state === "active") return call.stop();
+    failed = false; show("connecting"); status("Connecting you to Tara.");
+    try { await call.start(); } catch (e) { if (!failed) { failed = true; status(HELP[e && e.code] || "The call could not start. Reload the page, then call again."); } show("idle"); }
+  };
+  $("mute").onclick = () => { const m = !call.isMuted(); call.setMuted(m); $("mute").textContent = m ? "Unmute" : "Mute"; $("mute").setAttribute("aria-pressed", m); };
 </script>
 </body>
 </html>

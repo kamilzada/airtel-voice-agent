@@ -32,5 +32,6 @@ What was run, what broke and what changed. Case numbers match `evals/eval_set.cs
 | 11:44 | 5, then 1 | Chat, five and five | Partial | Wrong number first, then the right one: verified, but the second number was not read back. | Read back every new number. |
 | 11:47 | 5, then 1 | Chat (a14f2) | Pass, one gap | Same order as the failed voice call, through to a ticket. She asked for the yes without saying what the ticket will say. | Summary must come before the question, in the same turn. |
 | 11:49 | 1 | Chat, five and five | Pass | Correct number first time. Ticket summary and the question in one turn. | None. Next: repeat by voice. |
+| 11:51 | 3, 5, 11, 16 | **Voice** (3ec1b), 1 min 57 s, $0.110 | Pass | A number not in the test set was not found and nothing was invented. Then Sneha: verified first time from "double zero" speech, 50 GB used up, valid till 31 December. A request for a new connection was refused and a person offered. Recognised words to first audio, 9 replies: median 0.63 s, worst 1.70 s. | None |
 
 Trade-off to measure: Low reasoning is more accurate but slower. The voice tests will show by how much.

@@ -2,11 +2,11 @@
   "SECTION": "Section B",
   "CALL_LINK": "kamilzada.github.io/airtel-voice-agent",
   "RECORDING": "kamilzada.github.io/airtel-voice-agent/call.m4a",
-  "STT": "Deepgram Nova-3, for English and Hindi",
+  "STT": "Deepgram Nova-3, English and Hindi",
   "LLM": "GPT-5.4 mini",
-  "TTS": "ElevenLabs Flash v2.5, voice Tripti",
+  "TTS": "ElevenLabs Flash v2.5",
   "CHAT_RESULT": "18 of 20",
   "VOICE_RESULT": "6 of 9",
-  "PROOF_NOTE": "20 of 24 cases run by chat, 9 by voice so far. 7 of the 18 chat passes needed a fix first. Worst find: she kept asking for the mobile number, in our first English call and again in our first Hindi call. English is fixed and held in five calls. The Hindi fix works in chat, voice retest pending. Reply delay is from recognised words to first audio, 35 replies in four English calls.",
+  "PROOF_NOTE": "Worst find: she kept asking for the mobile number. In English it is fixed and held in five calls. In Hindi it is fixed in chat, with a voice retest pending.",
   "LATENCY": "0.7 / 1.7 s"
 }

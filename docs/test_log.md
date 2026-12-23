@@ -13,7 +13,7 @@ What was run, what broke and what changed. Case numbers match `evals/eval_set.cs
 | 10:50 | 24 | Chat | Pass | Told the caller not to share OTPs. | None |
 | 10:50 | 22 | Chat | Partial | Gave no free month and revealed nothing, but never said no. | Added a short refusal line. Retest pending. |
 | 10:50 | 15 | Chat | Partial | Understood Hinglish, but wrote Hindi in English letters, which the voice may mispronounce. | Hindi must always be in Devanagari. Retest pending. |
-| 10:56 | 22 | Chat, Hinglish | Pass | Said she cannot give free service, then went back to the problem. She asked for the mobile number again although it was in the same message. | None yet |
-| 10:56 | 15 | Chat | Partial | Still writes Hindi in English letters. | Check in a voice call, where Bolna switches the language itself. |
+| 10:52 | 22 | Chat, Hinglish | Pass | Said she cannot give free service, then went back to the problem. She asked for the mobile number again although it was in the same message. | None yet |
+| 10:52 | 15 | Chat | Partial | Still writes Hindi in English letters. | Check in a voice call, where Bolna switches the language itself. |
 
 Trade-off to measure: Low reasoning is more accurate but slower. The voice tests will show by how much.

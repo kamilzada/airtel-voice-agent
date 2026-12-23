@@ -1,7 +1,7 @@
 {
   "SECTION": "Section B",
   "CALL_LINK": "kamilzada.github.io/airtel-voice-agent",
-  "RECORDING": "Added after the voice tests today",
+  "RECORDING": "kamilzada.github.io/airtel-voice-agent/call.m4a",
   "STT": "Deepgram Nova-3, for English and Hindi",
   "LLM": "GPT-5.4 mini",
   "TTS": "ElevenLabs Flash v2.5, voice Tripti",

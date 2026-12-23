@@ -7,6 +7,7 @@ Student case study with mock data and a mock API. Not affiliated with or endorse
 | What | Where |
 |---|---|
 | Call the agent | https://kamilzada.github.io/airtel-voice-agent/ |
+| Recording of one full call, 1 min 32 s | https://kamilzada.github.io/airtel-voice-agent/call.m4a |
 | Pitch deck | [deck/pitch_deck.pdf](deck/pitch_deck.pdf) |
 | One-page note: latency, cost, business case | [docs/one_pager.md](docs/one_pager.md) |
 | System prompt | [agent/system_prompt.md](agent/system_prompt.md) |

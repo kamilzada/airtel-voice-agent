@@ -1,7 +1,10 @@
 {
   "name": "raise_ticket",
   "description": "Call this only after you have read the ticket summary back and the caller has said a clear yes to it. Use it when the problem is not solved after the outage check, line test and self-fix, or when a verified caller asks for a ticket or a technician. Never call it for an unclear reply, when the caller asks for a human, or to repeat a ticket ID. Call it once per problem, then read the ticket ID back slowly.",
-  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "pre_call_message": {
+    "en": "I am raising a ticket for our technical team now.",
+    "hi": "मैं अभी हमारी technical team के लिए ticket बना रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

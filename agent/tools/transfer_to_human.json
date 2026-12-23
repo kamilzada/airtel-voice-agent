@@ -2,6 +2,9 @@
   "key": "transfer_call",
   "name": "transfer_to_human",
   "description": "Call this when the caller asks for a human, a person, an agent or a manager, or says yes to being connected after verification failed twice, a tool failed twice, or you cannot help. Always say the two-line summary out loud first: who is calling and the problem, then what was checked or tried.",
-  "pre_call_message": "I am connecting you to a person now. Please stay on the line.",
+  "pre_call_message": {
+    "en": "I am connecting you to a person now. Please stay on the line.",
+    "hi": "मैं आपको अभी एक व्यक्ति से जोड़ रही हूँ। कृपया लाइन पर बने रहें।"
+  },
   "destination": "<TRANSFER_NUMBER in +91 format, set in Bolna only>"
 }

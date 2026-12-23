@@ -1,7 +1,10 @@
 {
   "name": "run_line_test",
   "description": "Call this only after check_outage returns outage false and the caller's internet still does not work. Never call it when there is an outage or when data_left_gb is 0. Tell the caller the result and the self_fix step, then ask if it helped.",
-  "pre_call_message": "I am running a quick test on your line. This takes a moment.",
+  "pre_call_message": {
+    "en": "I am running a quick test on your line. This takes a moment.",
+    "hi": "मैं आपकी line का एक छोटा test कर रही हूँ। इसमें कुछ seconds लगेंगे।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

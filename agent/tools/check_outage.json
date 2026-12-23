@@ -1,7 +1,10 @@
 {
   "name": "check_outage",
   "description": "Call this after verify_account returns verified true and data_left_gb is more than 0, when the caller has no internet or a slow connection. Use the pincode from the verify_account result. Do not call it when data_left_gb is 0. If outage is true, tell the caller the cause and fix time and do not call run_line_test.",
-  "pre_call_message": "Let me check for any network issue in your area.",
+  "pre_call_message": {
+    "en": "Let me check for any network issue in your area.",
+    "hi": "मैं देख रही हूँ कि आपके area में network की कोई समस्या तो नहीं है।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

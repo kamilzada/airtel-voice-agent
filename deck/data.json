@@ -1,10 +1,10 @@
 {
   "SECTION": "Section [A or B]",
-  "CALL_LINK": "[web-call link goes here]",
+  "CALL_LINK": "kamilzada.github.io/airtel-voice-agent",
   "RECORDING": "[60-second recording link goes here]",
-  "STT": "Deepgram Nova-3, Hindi + English",
+  "STT": "Deepgram Nova-3 (English), Bolna Syl (Hindi)",
   "LLM": "GPT-5.4 mini",
-  "TTS": "[voice]",
+  "TTS": "ElevenLabs Flash v2.5, voice Tripti",
   "CHAT_RESULT": "pending",
   "VOICE_RESULT": "pending",
   "PROOF_NOTE": "Voice calls run in today's 11:20 to 1:30 testing window. This slide shows measured results only.",

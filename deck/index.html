@@ -49,7 +49,7 @@ svg text{font-family:"Hanken Grotesk",sans-serif}
 <p class="src">Rate: Bolna call pricing page, Standard rate, read 23 December 2026.</p><p class="n">3</p></section>
 
 <section><h2>Call it now</h2>
-<div class="g g2" style="gap:54px"><div><p class="mut">Live web call</p><p class="link">[web-call link goes here]</p><p class="mut" style="margin-top:28px">60-second recording of one full call</p><p class="link">[60-second recording link goes here]</p>
+<div class="g g2" style="gap:54px"><div><p class="mut">Live web call</p><p class="link">kamilzada.github.io/airtel-voice-agent</p><p class="mut" style="margin-top:28px">60-second recording of one full call</p><p class="link">[60-second recording link goes here]</p>
 <p style="margin-top:32px">Speak in English or Hindi. Interrupt it, say no to the ticket, or ask for a person.</p></div>
 <div><table><tr><th style="white-space:nowrap">Say this number</th><th>Last 4</th><th>You will hear</th></tr>
 <tr><td style="white-space:nowrap">91000 00204</td><td>3388</td><td>A line fault, a cable check, then a ticket</td></tr>
@@ -79,7 +79,7 @@ svg text{font-family:"Hanken Grotesk",sans-serif}
 
 <section><h2>Four tools and one transfer, each with a filler line and a failure line</h2>
 <div class="g g2" style="grid-template-columns:1fr 1.25fr;gap:54px"><table><tr><th>Layer</th><th>Choice and reason</th></tr>
-<tr><td><b>Hears</b></td><td>Deepgram Nova-3, Hindi + English. Handles mixed Hindi and English.</td></tr><tr><td><b>Thinks</b></td><td>GPT-5.4 mini. Fast and follows tool rules. GPT-4.1 mini stops on 31 December.</td></tr><tr><td><b>Speaks</b></td><td>[voice]</td></tr><tr><td><b>Runs on</b></td><td>Bolna. Every tool call shows in Call History.</td></tr></table>
+<tr><td><b>Hears</b></td><td>Deepgram Nova-3 (English), Bolna Syl (Hindi). Handles mixed Hindi and English.</td></tr><tr><td><b>Thinks</b></td><td>GPT-5.4 mini. Fast and follows tool rules. GPT-4.1 mini stops on 31 December.</td></tr><tr><td><b>Speaks</b></td><td>ElevenLabs Flash v2.5, voice Tripti</td></tr><tr><td><b>Runs on</b></td><td>Bolna. Every tool call shows in Call History.</td></tr></table>
 <table><tr><th>Tool</th><th>API call</th><th>When</th></tr>
 <tr><td><b>verify_account</b></td><td>GET accounts</td><td>First, always</td></tr><tr><td><b>check_outage</b></td><td>GET outages</td><td>Verified, data left</td></tr><tr><td><b>run_line_test</b></td><td>POST line-test</td><td>No outage</td></tr><tr><td><b>raise_ticket</b></td><td>POST tickets</td><td>After a clear yes</td></tr><tr><td><b>Transfer Call</b></td><td>Bolna built-in</td><td>Caller asks, or two failures</td></tr></table></div>
 <div class="band" style="margin-top:28px"><p>If a tool fails: one retry, then <b>“I still cannot reach our system, and I do not want to guess. Shall I connect you to a person?”</b></p></div><p class="n">6</p></section>

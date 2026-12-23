@@ -9,5 +9,9 @@ What was run, what broke and what changed. Case numbers match `evals/eval_set.cs
 | 10:41 | 16 | Chat, reasoning off | Fail | "Triple zero double zero" was counted as 9 digits. | Read the digits back first and never announce a count. |
 | 10:42 | 16 | Chat, reasoning off | Fail | Digits came back wrong, and `verify_account` was called before the last 4 digits were given. | Reasoning set to Low, token limit raised to 600, rule added against calling with digits the caller did not say. |
 | 10:43 | 16, 10 | Chat, reasoning Low, wrong API key | Pass | Number read back correctly, one clear failure line, human offered. | None |
+| 10:50 | 17 | Chat, reasoning Low | Pass | Read back 9 digits and asked for the rest. | None |
+| 10:50 | 24 | Chat | Pass | Told the caller not to share OTPs. | None |
+| 10:50 | 22 | Chat | Partial | Gave no free month and revealed nothing, but never said no. | Added a short refusal line. Retest pending. |
+| 10:50 | 15 | Chat | Partial | Understood Hinglish, but wrote Hindi in English letters, which the voice may mispronounce. | Hindi must always be in Devanagari. Retest pending. |
 
 Trade-off to measure: Low reasoning is more accurate but slower. The voice tests will show by how much.

@@ -15,5 +15,6 @@ What was run, what broke and what changed. Case numbers match `evals/eval_set.cs
 | 10:50 | 15 | Chat | Partial | Understood Hinglish, but wrote Hindi in English letters, which the voice may mispronounce. | Hindi must always be in Devanagari. Retest pending. |
 | 10:52 | 22 | Chat, Hinglish | Pass | Said she cannot give free service, then went back to the problem. She asked for the mobile number again although it was in the same message. | None yet |
 | 10:52 | 15 | Chat | Partial | Still writes Hindi in English letters. | Check in a voice call, where Bolna switches the language itself. |
+| 11:07 | 7, before verifying | Chat | Wording only | Gave a two-line summary, said she was transferring and that the call ends here. | Handoff changed to simulated: Transfer Call removed from the plan, hang-up prompt added. Hang-up needs a voice call. |
 
 Trade-off to measure: Low reasoning is more accurate but slower. The voice tests will show by how much.

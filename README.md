@@ -26,7 +26,7 @@ flowchart LR
   end
   F --> A1[verify_account] & A2[check_outage] & A3[run_line_test] & A4[raise_ticket]
   A1 & A2 & A3 & A4 --> M[(Mesa Sandbox API<br/>/v1/telecom)]
-  F -->|Transfer Call| P([Human agent])
+  F -->|Handoff line, then call ends| P([Human agent, simulated])
 ```
 
 ## Call flow
@@ -51,7 +51,7 @@ flowchart TD
 ## Design decisions
 
 - **Four API tools and no more.** Each extra tool is one more wrong choice the model can make mid-call. The sandbox has no notify or handoff endpoint for telecom, so the handoff summary is spoken and stays in the Bolna transcript.
-- **Tool descriptions say when to call, and when not to.** The brief's `raise_ticket` text also fired when the caller asked for a human. That clashed with Transfer Call, so I rewrote it.
+- **Tool descriptions say when to call, and when not to.** The brief's `raise_ticket` text also fired when the caller asked for a human. That clashed with the human handoff, so I rewrote it.
 - **`X-Mesa-Soft-Errors: 1` on every tool.** Errors reach the model as a readable message instead of an empty result.
 - **The number is read back before verifying.** Test numbers have five zeros in a row, which speech to text can miscount. A wrong digit count never uses up a verification attempt.
 - **Not GPT-4.1 mini.** Bolna retires it on 31 December 2026.
@@ -60,7 +60,7 @@ flowchart TD
 
 1. In Bolna, create an agent. Paste `agent/system_prompt.md` and `agent/welcome_message.txt`.
 2. Under Tools, choose **Write manually** and paste each JSON from `agent/tools/`. Replace `<MESA_CLASS_KEY>` with the class key.
-3. Add **Transfer Call** using the text in `transfer_to_human.json` and your own number in +91 format.
+3. Turn on **Hangup using a prompt** and paste `agent/hangup_prompt.md`. For a live handoff, add **Transfer Call** with the text in `transfer_to_human.json` and a real number, then change the handoff lines in both prompts.
 4. Check the tools: `MESA_CLASS_KEY=... python3 scripts/check_tools.py`
 
 No keys are stored in this repo.
@@ -69,4 +69,4 @@ No keys are stored in this repo.
 
 - English and Hindi only.
 - The rules live in the prompt. In production, the ticket API should also reject a request with no recorded yes.
-- Transfer Call works on phone calls. Its behaviour on web calls is logged in the test results.
+- **The human transfer is simulated.** Tara gives the two-line summary, says she is transferring the caller and that this is a demo, and the call ends. No person is reached. `transfer_to_human.json` is not switched on.

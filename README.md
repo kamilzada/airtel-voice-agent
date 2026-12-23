@@ -6,7 +6,7 @@ Student case study with mock data and a mock API. Not affiliated with or endorse
 
 | What | Where |
 |---|---|
-| Call the agent | _added after the agent is live_ |
+| Call the agent | https://kamilzada.github.io/airtel-voice-agent/ |
 | Pitch deck | [deck/pitch_deck.pdf](deck/pitch_deck.pdf) |
 | One-page note: latency, cost, business case | [docs/one_pager.md](docs/one_pager.md) |
 | System prompt | [agent/system_prompt.md](agent/system_prompt.md) |

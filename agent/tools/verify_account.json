@@ -1,6 +1,6 @@
 {
   "name": "verify_account",
-  "description": "Call this first, once the caller has confirmed their 10-digit mobile number and given the last 4 digits of their account number. It verifies the caller and returns their name, plan, pincode and data left. Do not call any other API tool until this returns verified true. If verified is false, ask for the last 4 digits again. If the error is ACCOUNT_NOT_FOUND, ask for the mobile number again. After two failed results, stop and offer a human.",
+  "description": "Call this only after two things have happened in the conversation: the caller said yes to the mobile number you read back, and the caller said the last 4 digits of their account number. If the caller has not said the 4 digits yet, do not call this. Ask for them. It verifies the caller and returns their name, plan, pincode and data left. Do not call any other API tool until this returns verified true. If verified is false, ask for the last 4 digits again. If the error is ACCOUNT_NOT_FOUND, ask for the mobile number again. After two failed results, stop and offer a human.",
   "pre_call_message": {
     "en": "Thank you. One moment while I check your account.",
     "hi": "धन्यवाद। एक पल रुकिए, मैं आपका account देख रही हूँ।"
@@ -10,11 +10,11 @@
     "properties": {
       "mobile": {
         "type": "string",
-        "description": "Caller's mobile number, exactly 10 digits, digits only. No plus 91, spaces or leading 0. Example: 9100000202"
+        "description": "Caller's mobile number, exactly 10 digits, digits only. No plus 91, spaces or leading 0. Example: 9876543210"
       },
       "account_last4": {
         "type": "string",
-        "description": "Last 4 digits of the account number, exactly 4 digits, digits only. Keep leading zeros."
+        "description": "Last 4 digits of the account number, exactly as the caller said them, exactly 4 digits, digits only. Keep leading zeros. Never guess, never use a placeholder."
       }
     },
     "required": [

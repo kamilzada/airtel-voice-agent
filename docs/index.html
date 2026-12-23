@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Tara: internet support voice agent demo</title>
+<meta name="description" content="Student demo of an inbound internet support voice agent built on Bolna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#c9161d; --ink:#1c1a19; --mute:#5f5a57; --line:#e4dfdb; --bg:#fbf9f7; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 72px; }
+  h1 { font-size:clamp(30px,6vw,44px); line-height:1.1; margin:0 0 12px; letter-spacing:-.02em; text-wrap:balance; }
+  h2 { font-size:20px; margin:40px 0 10px; }
+  p { margin:0 0 14px; max-width:62ch; }
+  .call { margin:28px 0 12px; min-height:88px; }
+  .note { color:var(--mute); font-size:15px; }
+  #status { color:var(--red); font-weight:500; min-height:1.55em; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:16px; }
+  th,td { text-align:left; padding:10px 14px 10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:500; color:var(--mute); font-size:14px; }
+  .num { font-variant-numeric:tabular-nums; white-space:nowrap; }
+  a { color:var(--red); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Call Tara about internet that is not working</h1>
+  <p>Tara is an AI voice agent. She checks who you are, finds the cause, and only raises a ticket after you say yes. She speaks English and Hindi.</p>
+
+  <div class="call">
+    <!-- This is Bolna's public widget key (pk_), made for page HTML. It can only start calls to this agent from this site, within set limits. It is not the Bolna API key. -->
+    <bolna-widget agent-id="96a4f28e-218f-4b9b-a656-dd7529692deb" public-key="PK_WIDGET_KEY" variant="card" heading="Call Tara" subheading="Allow the microphone, then speak" color="#c9161d"></bolna-widget>
+  </div>
+  <p id="status" role="status"></p>
+  <p class="note">Use Chrome with headphones if you can. Press the button again to end the call.</p>
+
+  <h2>Test callers</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Caller</th><th>Mobile</th><th>Last 4 of account</th><th>What you should hear</th></tr></thead>
+    <tbody>
+      <tr><td>Kiran</td><td class="num">91000 00204</td><td class="num">3388</td><td>A line fault, one fix to try, then a ticket if you agree</td></tr>
+      <tr><td>Rohit</td><td class="num">91000 00201</td><td class="num">4821</td><td>An area outage with its cause and fix time, and no ticket</td></tr>
+      <tr><td>Sneha</td><td class="num">91000 00202</td><td class="num">1137</td><td>Data is used up, and no line test</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note" style="margin-top:14px">Also try a wrong last 4, saying no to the ticket, or asking for a person.</p>
+
+  <h2>About this demo</h2>
+  <p class="note">A student project for Mesa School of Business. It is not an Airtel service and has no link to Airtel. All accounts and tickets are test data, so please do not share real account details. Code and tests are in the <a href="https://github.com/kamilzada/airtel-voice-agent">GitHub repo</a>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+<script>
+  const w = document.querySelector("bolna-widget"), s = document.getElementById("status");
+  w.addEventListener("call-start", () => s.textContent = "Connected. Tara is speaking.");
+  w.addEventListener("call-end", () => s.textContent = "Call ended.");
+  w.addEventListener("error", e => s.textContent = "The call could not start (" + ((e.detail && e.detail.code) || "unknown") + "). Check that the microphone is allowed, then try again.");
+</script>
+</body>
+</html>
